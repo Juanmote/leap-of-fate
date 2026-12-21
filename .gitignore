@@ -1,0 +1,16 @@
+# Archivos del juego, builds y cachés temporales (nunca en git)
+UnityProject/
+build/
+logs/
+*.apk
+*.aab
+*.obb
+*.keystore
+*.jks
+*.7z
+*.avi
+*.mp4
+*.bank
+.DS_Store
+__pycache__/
+*.pyc

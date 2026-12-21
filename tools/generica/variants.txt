@@ -1,0 +1,2 @@
+# variante	descripción ES	descripción EN
+steam-win	Steam (Windows)	Steam (Windows)
