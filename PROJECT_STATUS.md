@@ -1,9 +1,9 @@
 # PROJECT_STATUS — Leap of Fate Android Port
 
-**Última actualización**: 2026-12-21  
+**Última actualización**: 2026-12-25  
 **Repositorios**: `Juanmote/leap-of-fate-full` (copia privada completa) · `Juanmote/leap-of-fate` (launcher público sin copyright)  
 **Builds finales (`PROYECTO COMPLETADO`)**:
-- **Launcher sin copyright (`v1.0.0`)**: `LeapOfFate-v1.0.0-launcher.apk` (`versionCode=100`, `183 MB`, firmada `v1+v2+v3` con keystore `mod`, Drive ID `1lLUN7vzvZZJSyGBiGGEBjiizQihuVxgw`) — Split Binary (`LOF_GENERIC=1`), 0 assets con copyright (804 texturas, 5 audios, 10 fuentes, 2 bancos FMOD y 26 vídeos excluidos), reconstrucción verificada con `java -Xmx64m ObbTest` (`3 247 807 754` bytes + 2 bancos FMOD CRC32 OK), copia automática de cinemáticas `.mp4` convertidas con `tools/convert_videos.bat`/`.sh`, `resizeableActivity=true`, `largeHeap=true`.
+- **Launcher sin copyright (`v1.0.1`)**: `LeapOfFate-v1.0.1-launcher.apk` (`versionCode=101`, `183 MB`, firmada `v1+v2+v3` con keystore `mod`, Drive ID `1dr_V3uzZkd6yDtfkQhWu8QUubxWOIJx3`) — Split Binary (`LOF_GENERIC=1`), 0 assets con copyright (804 texturas, 5 audios, 10 fuentes, 2 bancos FMOD y 26 vídeos excluidos), reconstrucción verificada con `java -Xmx64m ObbTest` (`3 247 807 754` bytes + 2 bancos FMOD CRC32 OK), fix en `scr_VideoPlayerWindows` para saltar cinemáticas ausentes sin pantalla negra, copia automática de cinemáticas `.mp4` convertidas con `tools/convert_videos.bat`/`.sh`, `resizeableActivity=true`, `largeHeap=true`.
 - **APK completa privada (`v0.1.20`)**: `LeapOfFate_v0.1.20.apk` (`versionCode=21`, `844.7 MB`, Drive ID `1oOKcn3Nx3TE0jX7H0UGi-rrIEzO9sgsO`, `audit_apk.py: PASS`) — confirmada perfecta por el usuario.  
 **Target**: Unity `2021.3.45f1` (`arm64-v8a`, IL2CPP Master, OpenGL ES 3 Multithreaded, `ColorSpace.Gamma`, `com.juanmote.leapoffate`)
 

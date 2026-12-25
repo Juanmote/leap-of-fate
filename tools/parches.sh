@@ -204,6 +204,8 @@ public class scr_VideoPlayerWindows : MonoBehaviour
 \tprivate bool _wantPlay;
 \tprivate bool _started;
 \tprivate bool _finished;
+\tprivate bool _failed;
+\tprivate bool _pendingComplete;
 \tprivate float _prepareStartTime;
 \tprivate long _lastFrame = -1;
 \tprivate float _lastFrameTime;
@@ -266,10 +268,11 @@ public class scr_VideoPlayerWindows : MonoBehaviour
 \tprivate void HandleError(VideoPlayer source, string message)
 \t{
 \t\tDebug.LogError("[LOF-Video] Error: " + message);
-\t\tif (!_finished)
+\t\t_failed = true;
+\t\t// Diferir OnPlaybackCompleted al siguiente Update() tras Play() para asegurar que VideoEnded ya está suscrito
+\t\tif (_wantPlay && !_finished)
 \t\t{
-\t\t\t_finished = true;
-\t\t\tOnPlaybackCompleted();
+\t\t\t_pendingComplete = true;
 \t\t}
 \t}
 
@@ -290,6 +293,8 @@ public class scr_VideoPlayerWindows : MonoBehaviour
 \t\t_wantPlay = false;
 \t\t_started = false;
 \t\t_finished = false;
+\t\t_failed = false;
+\t\t_pendingComplete = false;
 \t\t_lastFrame = -1;
 \t\t_prepareStartTime = Time.realtimeSinceStartup;
 \t\t_lastFrameTime = _prepareStartTime;
@@ -301,7 +306,15 @@ public class scr_VideoPlayerWindows : MonoBehaviour
 
 \tpublic void Update()
 \t{
-\t\tif (_vp == null || _finished) return;
+\t\tif (_finished) return;
+\t\tif (_pendingComplete)
+\t\t{
+\t\t\t_pendingComplete = false;
+\t\t\t_finished = true;
+\t\t\tOnPlaybackCompleted();
+\t\t\treturn;
+\t\t}
+\t\tif (_vp == null) return;
 \t\tfloat now = Time.realtimeSinceStartup;
 \t\tif (_wantPlay && !_started && _vp.isPrepared)
 \t\t{
@@ -341,6 +354,11 @@ public class scr_VideoPlayerWindows : MonoBehaviour
 \tpublic void Play()
 \t{
 \t\t_wantPlay = true;
+\t\tif (_failed && !_finished)
+\t\t{
+\t\t\t_pendingComplete = true;
+\t\t\treturn;
+\t\t}
 \t\tif (_vp != null && _vp.isPrepared)
 \t\t{
 \t\t\t_started = true;

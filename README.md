@@ -15,7 +15,7 @@ Port no oficial de **Leap of Fate** (*Clever-Plays*) para dispositivos y consola
 
 ---
 
-### Características del port Android (`v1.0.0`)
+### Características del port Android (`v1.0.1`)
 
 - **Paridad gráfica 1:1 con PC (Steam)**:
   - Reconstrucción 1:1 en OpenGL ES 3 de los 155 shaders del juego (`Clever-Plays/Toon/*`, `Optimised/*`, `Reflection - CubeMap`, `Toony Gooch Pro/*`, `Particles/Multiply`, `Outline`, `Hidden/Tonemapper`, `Hidden/SeparableBlur`, `Hidden/ContrastComposite`, `Hidden/BlendForBloom` con recorte HDR `[0,1]` idéntico al `NoiseAndGrain` de PC, `Hidden/LensFlareCreate`, etc.).
@@ -57,7 +57,7 @@ Esto genera los 26 archivos `.mp4` dentro de `LoF_Data/StreamingAssets/Windows/`
 Copia la carpeta **`LoF_Data`** (sin los `.avi` si ya convertiste a `.mp4`, o solo los **14 archivos obligatorios** de la tabla de abajo manteniendo su estructura) a tu dispositivo Android — puede estar en la **memoria interna** o en una **tarjeta SD externa**.
 
 #### Paso 4 — Instalar y ejecutar el Launcher (solo la primera vez)
-1. Descarga e instala **`LeapOfFate-v1.0.0-launcher.apk`** desde la sección **Releases** de este repositorio (183 MB, requiere Android 7.0+ / API 24, `arm64-v8a`).
+1. Descarga e instala **`LeapOfFate-v1.0.1-launcher.apk`** desde la sección **Releases** de este repositorio (183 MB, requiere Android 7.0+ / API 24, `arm64-v8a`).
 2. Abre **Leap of Fate**. La primera vez aparecerá la pantalla de configuración inicial.
 3. Pulsa **«Seleccionar carpeta del juego»** y elige tu carpeta **`LoF_Data`** (o la carpeta padre que la contiene, tanto en almacenamiento interno como en tarjeta SD).
 4. El launcher verificará los CRC32, generará el archivo OBB local en `Android/obb/com.juanmote.leapoffate/`, copiará los bancos FMOD a `Android/data/com.juanmote.leapoffate/files/fmod/` y (si existen) las cinemáticas `.mp4` a `.../files/videos/`.
@@ -112,7 +112,7 @@ Unofficial Android port of **Leap of Fate** (*Clever-Plays*) for Android handhel
 
 ---
 
-### Android Port Features (`v1.0.0`)
+### Android Port Features (`v1.0.1`)
 
 - **1:1 Visual Parity with PC (Steam)**:
   - All 155 game shaders rebuilt 1:1 for OpenGL ES 3 (`Clever-Plays/Toon/*`, `Optimised/*`, `Reflection - CubeMap`, `Toony Gooch Pro/*`, `Particles/Multiply`, `Outline`, `Hidden/Tonemapper`, `Hidden/SeparableBlur`, `Hidden/ContrastComposite`, `Hidden/BlendForBloom` replicating PC `NoiseAndGrain`'s `[0,1]` HDR clamp, `Hidden/LensFlareCreate`, etc.).
@@ -154,7 +154,7 @@ This creates 26 Android-ready `.mp4` files inside `LoF_Data/StreamingAssets/Wind
 Copy the **`LoF_Data`** folder (without `.avi` files if converted, or only the **14 required files** listed below keeping the exact folder structure) to your Android device — either **internal storage** or an **external SD card**.
 
 #### Step 4 — Install and run the Launcher (first time only)
-1. Download and install **`LeapOfFate-v1.0.0-launcher.apk`** from the **Releases** section of this repository (183 MB, requires Android 7.0+ / API 24, `arm64-v8a`).
+1. Download and install **`LeapOfFate-v1.0.1-launcher.apk`** from the **Releases** section of this repository (183 MB, requires Android 7.0+ / API 24, `arm64-v8a`).
 2. Launch **Leap of Fate**. On first start, the setup screen will appear.
 3. Tap **“Select game folder”** and pick your **`LoF_Data`** folder (or its parent folder, on internal storage or SD card).
 4. The launcher verifies CRC32 checksums, builds the local OBB in `Android/obb/com.juanmote.leapoffate/`, copies FMOD banks to `Android/data/com.juanmote.leapoffate/files/fmod/`, and (if present) copies `.mp4` cutscenes to `.../files/videos/`.
@@ -211,21 +211,21 @@ Generated with `tools/convert_videos.bat` or `tools/convert_videos.sh` from the 
    python3 tools/generica/make_generic.py \
      /tmp/lof_work/build/LeapOfFate.apk \
      /tmp/lof_work/build/LeapOfFate.main.obb \
-     /tmp/lof_work/build/LeapOfFate-v1.0.0-launcher-unsigned.apk \
+     /tmp/lof_work/build/LeapOfFate-v1.0.1-launcher-unsigned.apk \
      steam-win=/path/to/LoF_Data
    ```
    - Zeroes out 804 game textures (`DXT1/DXT5` + identical), 5/5 AudioClips, and 10/10 Fonts, excludes all FMOD `.bank` and video files, and records exact CRC32s for all 9,115 OBB entries + 2 FMOD banks in `assets/lof/manifest-steam-win.txt`.
 4. **Verify under strict 64 MB heap (`tools/generica/ObbTest.java`)**:
    ```bash
    javac -d /tmp/obbtest tools/generica/LoFObbBuilder.java tools/generica/ObbTest.java
-   java -Xmx64m -cp /tmp/obbtest ObbTest LeapOfFate-v1.0.0-launcher-unsigned.apk steam-win /path/to/LoF_Data /tmp/test.obb
+   java -Xmx64m -cp /tmp/obbtest ObbTest LeapOfFate-v1.0.1-launcher-unsigned.apk steam-win /path/to/LoF_Data /tmp/test.obb
    ```
 5. **Align & sign (v1 + v2 + v3)**:
    ```bash
-   zipalign -f -p 4 LeapOfFate-v1.0.0-launcher-unsigned.apk LeapOfFate-v1.0.0-launcher-aligned.apk
+   zipalign -f -p 4 LeapOfFate-v1.0.1-launcher-unsigned.apk LeapOfFate-v1.0.1-launcher-aligned.apk
    apksigner sign --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
-     --ks /tmp/mod.keystore --ks-key-alias mod --out LeapOfFate-v1.0.0-launcher.apk LeapOfFate-v1.0.0-launcher-aligned.apk
-   apksigner verify --verbose --min-sdk-version 24 LeapOfFate-v1.0.0-launcher.apk
+     --ks /tmp/mod.keystore --ks-key-alias mod --out LeapOfFate-v1.0.1-launcher.apk LeapOfFate-v1.0.1-launcher-aligned.apk
+   apksigner verify --verbose --min-sdk-version 24 LeapOfFate-v1.0.1-launcher.apk
    ```
 
 Full technical development log: [PROJECT_STATUS.md](PROJECT_STATUS.md).
